@@ -1,0 +1,226 @@
+@import "tailwindcss";
+
+/* ─── PropShare Design System — Cyberpunk Neon ─── */
+:root {
+  --cyan: #00F5FF;
+  --magenta: #FF0080;
+  --yellow: #CAFF00;
+  --purple: #7B2FFF;
+  --green: #00FF88;
+  --bg-primary: #050810;
+  --bg-secondary: #080D1A;
+  --bg-card: #080D1A;
+  --bg-card-hover: #0C1220;
+  --primary: #00F5FF;
+  --primary-hover: #00D4DD;
+  --primary-light: #66F9FF;
+  --accent: #00FF88;
+  --accent-hover: #00DD77;
+  --accent2: #7B2FFF;
+  --error: #FF0080;
+  --warning: #CAFF00;
+  --text-primary: #E2F0FF;
+  --text-secondary: #94A3B8;
+  --text-muted: #4A6080;
+  --text-dim: #2A3A50;
+  --text-faint: #1A2840;
+  --border: rgba(0,245,255,0.12);
+  --border-hover: rgba(0,245,255,0.45);
+  --border-accent: rgba(0,245,255,0.15);
+
+  --shadow-card: 0 4px 20px rgba(0,0,0,0.4);
+  --shadow-card-hover: 0 0 0 1px rgba(0,245,255,0.3), 0 0 30px rgba(0,245,255,0.1), 0 20px 60px rgba(0,0,0,0.6);
+  --shadow-glow: 0 0 32px rgba(0,245,255,0.25);
+  --shadow-glow-sm: 0 0 18px rgba(0,245,255,0.3);
+  --shadow-accent: 0 0 24px rgba(0,245,255,0.25);
+
+  --mono: 'Share Tech Mono', monospace;
+  --heading: 'Space Grotesk', sans-serif;
+  --body: 'Inter', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--body);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ─── Custom Cursor ─── */
+#cursor-outer {
+  position: fixed;
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid #00F5FF;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s, border-color 0.2s;
+  mix-blend-mode: screen;
+}
+#cursor-inner {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  background: #00F5FF;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 10px #00F5FF, 0 0 20px #00F5FF;
+  transition: transform 0.06s ease;
+}
+
+/* Expand + recolor on interactive elements */
+body:has(button:hover) #cursor-outer,
+body:has(a:hover) #cursor-outer,
+body:has(input:hover) #cursor-outer,
+body:has(select:hover) #cursor-outer,
+body:has(textarea:hover) #cursor-outer {
+  width: 52px;
+  height: 52px;
+  border-color: #FF0080;
+}
+
+/* Hide default cursor on all interactive elements */
+button, a, input, select, textarea { cursor: none !important; }
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--heading);
+}
+
+input, textarea, select {
+  font-family: var(--body);
+  color: var(--text-primary);
+}
+input::placeholder, textarea::placeholder {
+  color: var(--text-dim);
+}
+select option {
+  background: var(--bg-secondary);
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: #0A1628; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-faint); }
+
+/* ─── Animations ─── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+@keyframes scan {
+  0% { top: -5%; }
+  100% { top: 105%; }
+}
+@keyframes gridMove {
+  0% { background-position: 0 0; }
+  100% { background-position: 48px 48px; }
+}
+@keyframes orbPulse {
+  0% { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.1) translate(20px, -20px); }
+}
+@keyframes shimmer {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+@keyframes gradShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes float1 {
+  from { transform: translateY(0) rotate(-1deg); }
+  to { transform: translateY(-14px) rotate(1deg); }
+}
+@keyframes float2 {
+  from { transform: translateY(0) rotate(0.5deg); }
+  to { transform: translateY(-20px) rotate(-0.5deg); }
+}
+@keyframes float3 {
+  from { transform: translateY(0) rotate(1deg); }
+  to { transform: translateY(-8px) rotate(-1deg); }
+}
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-33.33%); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes neonFlicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+  20%, 24%, 55% { opacity: 0.4; }
+}
+@keyframes borderGlow {
+  0%, 100% { box-shadow: 0 0 8px rgba(0,245,255,0.2); }
+  50% { box-shadow: 0 0 24px rgba(0,245,255,0.5), 0 0 48px rgba(0,245,255,0.15); }
+}
+@keyframes scanlineShift {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 100px; }
+}
+@keyframes dataStream {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; box-shadow: 0 0 8px #00FF88; }
+  50% { opacity: 0.5; box-shadow: 0 0 16px #00FF88; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.38s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* ─── Focus styles ─── */
+input:focus, textarea:focus, select:focus {
+  border-color: rgba(0,245,255,0.4) !important;
+  box-shadow: 0 0 0 3px rgba(0,245,255,0.08);
+}
+
+/* ─── Clip corner utility ─── */
+.clip-corner {
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+}
+.clip-corner-sm {
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+.clip-corner-lg {
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+}
+
+/* ─── Scanlines overlay ─── */
+.scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.07) 2px, rgba(0,0,0,0.07) 3px);
+  animation: scanlineShift 8s linear infinite;
+}
+
+/* ─── CRT vignette ─── */
+.vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9997;
+  background: radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,0.55) 100%);
+}
